@@ -22,6 +22,8 @@ namespace PathfindersAscent
             "BlackrockRegion"
         };
 
+        private const string CHASM_WOLF_REGION = "SPAWNREGION_Wolf_chasm";
+
         public override void OnInitializeMelon()
         {
             MelonLogger.Msg("Initializing Pathfinder's Ascent Mod");
@@ -182,6 +184,8 @@ namespace PathfindersAscent
             {
                 // Disable Chasm Bear Spawn and Bones
                 GameObject.Find("WildlifeSpawns/BearSpawns/BearSpawnChasm").gameObject.SetActive(false);
+
+                // Chasm Wolves are handled by the SpawnRegion patches below
             }
 
             if (string.IsNullOrEmpty(sceneName))
@@ -308,6 +312,39 @@ namespace PathfindersAscent
             return Settings.options != null && Settings.options.pathfindersAscent;
         }
 
+        // ------------------------------------------------------------------------------------------------------------------
+        // SPAWN REGIONS
+        // The game restores a SpawnRegion's saved on/off state in Deserialize, which undoes a SetActive(false)
+        // done at scene load. These run after the game's own Start and Deserialize.
+        // ------------------------------------------------------------------------------------------------------------------
+        private static void DisableChasmWolves(Il2Cpp.SpawnRegion region, string phase)
+        {
+            if (!IsModEnabled() || region == null)
+                return;
 
+            if (GameManager.m_ActiveScene != "CrashMountainRegion" || region.gameObject.name != CHASM_WOLF_REGION)
+                return;
+
+            //MelonLogger.Msg($"[{phase}] Disabling {region.gameObject.name} (was active: {region.gameObject.activeSelf})");
+            region.gameObject.SetActive(false);
+        }
+
+        [HarmonyPatch(typeof(Il2Cpp.SpawnRegion), nameof(Il2Cpp.SpawnRegion.Start))]
+        private static class ChasmWolvesStart
+        {
+            private static void Postfix(Il2Cpp.SpawnRegion __instance)
+            {
+                DisableChasmWolves(__instance, "Start");
+            }
+        }
+
+        [HarmonyPatch(typeof(Il2Cpp.SpawnRegion), nameof(Il2Cpp.SpawnRegion.Deserialize))]
+        private static class ChasmWolvesDeserialize
+        {
+            private static void Postfix(Il2Cpp.SpawnRegion __instance)
+            {
+                DisableChasmWolves(__instance, "Deserialize");
+            }
+        }
     }
 }

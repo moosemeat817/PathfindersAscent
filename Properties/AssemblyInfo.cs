@@ -10,7 +10,7 @@ using MelonLoader;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("PathfindersAscent")]
-[assembly: AssemblyCopyright("Copyright © moosemeat817 2025")]
+[assembly: AssemblyCopyright("Copyright © MooseMeat 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -32,7 +32,7 @@ using MelonLoader;
 // You can specify all the values or you can default the Build and Revision Numbers
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.3.0")]
-[assembly: AssemblyFileVersion("1.3.0")]
-[assembly: MelonInfo(typeof(PathfindersAscent.Main), "PathfindersAscent", "1.3.0", "moosemeat817")]
+[assembly: AssemblyVersion("1.4.0")]
+[assembly: AssemblyFileVersion("1.4.0")]
+[assembly: MelonInfo(typeof(PathfindersAscent.Main), "PathfindersAscent", "1.4.0", "MooseMeat")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
